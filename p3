@@ -1,0 +1,46 @@
+#include <iostream>
+
+using namespace std;
+
+void swapInts(int& a, int& b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+void sortArrayByParityII(int nums[], int n) {
+    int* even = nums;
+    int* odd = nums + 1;
+
+    while (even < nums + n && odd < nums + n) {
+        if (*even % 2 == 0) {
+            even += 2;
+        } else {
+            while (odd < nums + n && *odd % 2 != 0) {
+                odd += 2;
+            }
+            if (odd < nums + n) {
+                swapInts(*even, *odd);
+            }
+        }
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int* nums = new int[n];
+    for (int i = 0; i < n; ++i) {
+        cin >> nums[i];
+    }
+
+    sortArrayByParityII(nums, n);
+
+    for (int i = 0; i < n; ++i) {
+        cout << nums[i] << (i + 1 < n ? " " : "\n");
+    }
+
+    delete[] nums;
+    return 0;
+}
